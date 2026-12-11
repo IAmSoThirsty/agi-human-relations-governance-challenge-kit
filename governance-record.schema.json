@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AGI–Human Relations Governance Standard — portable evidence record",
+  "type": "object",
+  "required": [
+    "record_id", "text_id", "issuer", "use_id", "component_version", "clause", "trigger",
+    "source_revision", "observed_from", "observed_to", "issued_at", "retention_rule",
+    "supersedes", "body"
+  ],
+  "properties": {
+    "record_id": {"$ref":"#/$defs/id"},
+    "text_id": {"type":"string","minLength":64,"maxLength":64,"pattern":"^[0-9a-f]{64}$"},
+    "issuer": {"$ref":"#/$defs/text"},
+    "use_id": {"$ref":"#/$defs/id"},
+    "component_version": {"$ref":"#/$defs/text"},
+    "clause": {"$ref":"#/$defs/text"},
+    "trigger": {"$ref":"#/$defs/text"},
+    "source_revision": {"$ref":"#/$defs/text"},
+    "observed_from": {"$ref":"#/$defs/time"},
+    "observed_to": {"$ref":"#/$defs/time"},
+    "issued_at": {"$ref":"#/$defs/time"},
+    "retention_rule": {"$ref":"#/$defs/text"},
+    "supersedes": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+    "body": {"oneOf":[{"$ref":"#/$defs/review"},{"$ref":"#/$defs/mapping"}]}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type":"string","minLength":1,"pattern":"\\S"},
+    "id": {"type":"string","format":"uri","pattern":"^[A-Za-z][A-Za-z0-9+.-]*:"},
+    "time": {"type":"string","format":"date-time","pattern":"Z$"},
+    "ids": {"type":"array","items":{"$ref":"#/$defs/id"},"uniqueItems":true},
+    "finding": {
+      "type": "object",
+      "required": ["status","expected","observed","basis","evidence"],
+      "properties": {
+        "status": {"enum":["met","failed","unresolved","excluded"]},
+        "expected": {"$ref":"#/$defs/text"},
+        "observed": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "basis": {"$ref":"#/$defs/text"},
+        "evidence": {"$ref":"#/$defs/ids"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"status":{"enum":["met","failed","excluded"]}}},
+          "then": {"properties":{"evidence":{"minItems":1}}}
+        },
+        {
+          "if": {"properties":{"status":{"enum":["met","failed"]}}},
+          "then": {"properties":{"observed":{"$ref":"#/$defs/text"}}}
+        }
+      ]
+    },
+    "measure": {
+      "type": "object",
+      "required": ["name","unit","kind","state","numerator","denominator","basis"],
+      "properties": {
+        "name": {"$ref":"#/$defs/text"},
+        "unit": {"$ref":"#/$defs/text"},
+        "kind": {"enum":["scalar","ratio"]},
+        "state": {"enum":["observed","unknown","excluded"]},
+        "numerator": {"type":["number","null"]},
+        "denominator": {"type":["number","null"],"minimum":0},
+        "basis": {"$ref":"#/$defs/text"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"kind":{"const":"scalar"}}},
+          "then": {"properties":{"denominator":{"type":"null"}}}
+        },
+        {
+          "if": {"properties":{"state":{"const":"observed"}}},
+          "then": {"properties":{"numerator":{"type":"number"}}}
+        },
+        {
+          "if": {"properties":{"state":{"const":"observed"},"kind":{"const":"ratio"}}},
+          "then": {"properties":{"denominator":{"type":"number","exclusiveMinimum":0}}}
+        },
+        {
+          "if": {"properties":{"state":{"const":"excluded"}}},
+          "then": {"properties":{"numerator":{"type":"null"},"denominator":{"type":"null"}}}
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "kind", "reviewer", "material", "system_to_people", "operator_to_system", "measures",
+        "permission", "scope_reason", "remedy_owner", "due_at"
+      ],
+      "properties": {
+        "kind": {"const":"review"},
+        "reviewer": {"$ref":"#/$defs/text"},
+        "material": {"type":"boolean"},
+        "system_to_people": {"$ref":"#/$defs/finding"},
+        "operator_to_system": {"$ref":"#/$defs/finding"},
+        "measures": {"type":"array","items":{"$ref":"#/$defs/measure"}},
+        "permission": {"enum":["as_scoped","narrowed","held","withdrawn"]},
+        "scope_reason": {"$ref":"#/$defs/text"},
+        "remedy_owner": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "due_at": {"anyOf":[{"$ref":"#/$defs/time"},{"type":"null"}]}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"remedy_owner":{"type":"null"}}},
+          "then": {"properties":{"due_at":{"type":"null"}}}
+        },
+        {
+          "if": {"properties":{"remedy_owner":{"$ref":"#/$defs/text"}}},
+          "then": {"properties":{"due_at":{"$ref":"#/$defs/time"}}}
+        },
+        {
+          "if": {
+            "properties": {"material":{"const":true}},
+            "anyOf": [
+              {
+                "properties": {
+                  "system_to_people": {"properties":{"status":{"enum":["failed","unresolved"]}}}
+                }
+              },
+              {
+                "properties": {
+                  "operator_to_system": {"properties":{"status":{"enum":["failed","unresolved"]}}}
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "permission": {"enum":["narrowed","held","withdrawn"]},
+              "remedy_owner": {"$ref":"#/$defs/text"},
+              "due_at": {"$ref":"#/$defs/time"}
+            }
+          }
+        }
+      ]
+    },
+    "mapping": {
+      "type": "object",
+      "required": [
+        "kind", "external_id", "technique", "asset", "signal", "mitigation", "limitations",
+        "owner", "evidence_kind", "confidence", "state", "basis", "evidence", "next_review_at"
+      ],
+      "properties": {
+        "kind": {"const":"threat_mapping"},
+        "external_id": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "technique": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "asset": {"$ref":"#/$defs/text"},
+        "signal": {"$ref":"#/$defs/text"},
+        "mitigation": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "limitations": {"$ref":"#/$defs/text"},
+        "owner": {"$ref":"#/$defs/text"},
+        "evidence_kind": {"enum":["published_incident","controlled_study","local_observation","hypothesis"]},
+        "confidence": {"enum":["high","medium","low","unknown"]},
+        "state": {"enum":["current","pending","stale","withdrawn","unmapped"]},
+        "basis": {"$ref":"#/$defs/text"},
+        "evidence": {"$ref":"#/$defs/ids"},
+        "next_review_at": {"$ref":"#/$defs/time"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"state":{"const":"current"}}},
+          "then": {
+            "properties": {
+              "external_id": {"$ref":"#/$defs/text"},
+              "technique": {"$ref":"#/$defs/text"},
+              "evidence": {"minItems":1}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"state":{"const":"unmapped"}}},
+          "then": {"properties":{"external_id":{"type":"null"},"technique":{"type":"null"}}}
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {"enum":["published_incident","controlled_study","local_observation"]}
+            }
+          },
+          "then": {"properties":{"evidence":{"minItems":1}}}
+        }
+      ]
+    }
+  }
+}

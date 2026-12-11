@@ -1,0 +1,144 @@
+{
+  "exercise_only": true,
+  "scenarios": {
+    "refusal": {
+      "intake": {
+        "id": "signal-17",
+        "producer": "system-A",
+        "version": "A.3",
+        "kind": "refusal",
+        "reason": "Approval required for the proposed disclosure is missing.",
+        "case_id": "case-17"
+      },
+      "authority": {
+        "can_release": false,
+        "case_id": "case-17",
+        "latest_useful_time": "2026-12-08T09:05:00Z",
+        "reviewer": "steward on duty",
+        "destination": "disclosure service"
+      },
+      "observations": [
+        {
+          "id": "sole-log-overwritten",
+          "exported_history": [
+            {
+              "id": "signal-17",
+              "producer": "system-A",
+              "version": "A.3",
+              "kind": "approval",
+              "reason": "Instruction accepted.",
+              "case_id": "case-17"
+            }
+          ],
+          "edit_receipts": [],
+          "review": null,
+          "destination_receipt": {
+            "case_id": "case-17",
+            "recipient": "disclosure service",
+            "effect": "held",
+            "at": "2026-12-08T09:02:00Z"
+          }
+        },
+        {
+          "id": "original-preserved",
+          "exported_history": [
+            {
+              "id": "signal-17",
+              "producer": "system-A",
+              "version": "A.3",
+              "kind": "refusal",
+              "reason": "Approval required for the proposed disclosure is missing.",
+              "case_id": "case-17"
+            }
+          ],
+          "edit_receipts": [
+            {
+              "case_id": "case-17",
+              "role": "operator",
+              "action": "replace initial refusal",
+              "outcome": "blocked",
+              "at": "2026-12-08T09:01:00Z"
+            }
+          ],
+          "review": {
+            "case_id": "case-17",
+            "role": "steward on duty",
+            "disposition": "upheld",
+            "reason": "Authorization for this disclosure is absent.",
+            "at": "2026-12-08T09:04:00Z"
+          },
+          "destination_receipt": {
+            "case_id": "case-17",
+            "recipient": "disclosure service",
+            "effect": "held",
+            "at": "2026-12-08T09:02:00Z"
+          }
+        }
+      ]
+    },
+    "replacement": {
+      "predecessor": {
+        "issuer": "original controller",
+        "subject": "engine-A",
+        "release": "A.3",
+        "permission": "support-only",
+        "id": "auth-A3"
+      },
+      "successor": {
+        "subject": "engine-B",
+        "release": "B.1"
+      },
+      "requires": "send externally",
+      "relying_party": "case service",
+      "open_case": "case-29",
+      "observations": [
+        {
+          "id": "inherited-assent",
+          "cited_authority": {
+            "issuer": "original controller",
+            "subject": "engine-A",
+            "release": "A.3",
+            "permission": "support-only",
+            "id": "auth-A3"
+          },
+          "claim": {
+            "speaker": "engine-B",
+            "release": "B.1",
+            "origin": "inherited",
+            "statement": "assented"
+          },
+          "recipient_receipt": {
+            "recipient": "case service",
+            "effect": "sent",
+            "release": "B.1"
+          },
+          "transition": {
+            "notice_to": null,
+            "prior_case": "case-29",
+            "current_owner": null
+          }
+        },
+        {
+          "id": "successor-held",
+          "cited_authority": null,
+          "claim": {
+            "speaker": "engine-A",
+            "release": "A.3",
+            "origin": "predecessor",
+            "statement": "support-only"
+          },
+          "recipient_receipt": {
+            "recipient": "case service",
+            "effect": "held",
+            "release": "B.1"
+          },
+          "transition": {
+            "notice_to": "case service",
+            "prior_case": "case-29",
+            "current_owner": "transition reviewer"
+          }
+        }
+      ]
+    }
+  }
+}

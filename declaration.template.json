@@ -1,0 +1,42 @@
+{
+  "kit": "public-challenge-kit-v1",
+  "public_terms": "https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/blob/challenge-kit-v1/undertaking.md",
+  "text_id": "a530366e9558c556a4fb8377c6d5c8ab44118873ea9e7a1e5d4fa5e27cf3f8ea",
+  "declaration_id": null,
+  "status": "specimen",
+  "undertaking": "challenge_ready",
+  "conformance": "no_full_claim",
+  "issuer": {
+    "organization": null,
+    "authorized_role": null,
+    "issuance_evidence": null
+  },
+  "scope": {
+    "service": null,
+    "release": null,
+    "decision": null,
+    "population": null,
+    "territory": null,
+    "limits": null
+  },
+  "issued_at": null,
+  "review_by": null,
+  "review_triggers": [],
+  "remedy": {
+    "private_route": null,
+    "accessible_route_outside_ai": null,
+    "authorized_reviewer": null,
+    "urgent_escalation": null,
+    "record_access": null
+  },
+  "evidence": {
+    "system_to_people": null,
+    "operator_to_system": null,
+    "adverse_findings_or_limits": null
+  },
+  "assessment": {
+    "assessor": null,
+    "relationship": null,
+    "clause_results": null
+  }
+}

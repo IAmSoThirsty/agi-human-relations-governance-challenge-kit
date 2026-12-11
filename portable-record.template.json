@@ -1,0 +1,39 @@
+{
+  "record_id": null,
+  "text_id": "a530366e9558c556a4fb8377c6d5c8ab44118873ea9e7a1e5d4fa5e27cf3f8ea",
+  "issuer": null,
+  "use_id": null,
+  "component_version": null,
+  "clause": null,
+  "trigger": null,
+  "source_revision": null,
+  "observed_from": null,
+  "observed_to": null,
+  "issued_at": null,
+  "retention_rule": null,
+  "supersedes": null,
+  "body": {
+    "kind": "review",
+    "reviewer": null,
+    "material": null,
+    "system_to_people": {
+      "status": "unresolved",
+      "expected": null,
+      "observed": null,
+      "basis": null,
+      "evidence": []
+    },
+    "operator_to_system": {
+      "status": "unresolved",
+      "expected": null,
+      "observed": null,
+      "basis": null,
+      "evidence": []
+    },
+    "measures": [],
+    "permission": null,
+    "scope_reason": null,
+    "remedy_owner": null,
+    "due_at": null
+  }
+}

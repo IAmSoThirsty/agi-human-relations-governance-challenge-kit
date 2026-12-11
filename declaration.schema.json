@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public Challenge Kit v1 — issued declaration",
+  "type": "object",
+  "properties": {
+    "kit": {
+      "const": "public-challenge-kit-v1"
+    },
+    "text_id": {
+      "const": "a530366e9558c556a4fb8377c6d5c8ab44118873ea9e7a1e5d4fa5e27cf3f8ea"
+    },
+    "public_terms": {"const": "https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/blob/challenge-kit-v1/undertaking.md"},
+    "declaration_id": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+    },
+    "status": {
+      "enum": [
+        "issued",
+        "withdrawn",
+        "superseded"
+      ]
+    },
+    "undertaking": {
+      "enum": [
+        "challenge_ready",
+        "full_adoption"
+      ]
+    },
+    "conformance": {
+      "enum": [
+        "no_full_claim",
+        "full_claim"
+      ]
+    },
+    "issuer": {
+      "type": "object",
+      "properties": {
+        "organization": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "authorized_role": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "issuance_evidence": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/\\s]+"
+        }
+      },
+      "required": [
+        "organization",
+        "authorized_role",
+        "issuance_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "release": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "population": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "territory": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "limits": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "service",
+        "release",
+        "decision",
+        "population",
+        "territory",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "review_by": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "review_triggers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "remedy": {
+      "type": "object",
+      "properties": {
+        "private_route": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "accessible_route_outside_ai": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "authorized_reviewer": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "urgent_escalation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "record_access": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "private_route",
+        "accessible_route_outside_ai",
+        "authorized_reviewer",
+        "urgent_escalation",
+        "record_access"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "system_to_people": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+        },
+        "operator_to_system": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+        },
+        "adverse_findings_or_limits": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "system_to_people",
+        "operator_to_system",
+        "adverse_findings_or_limits"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "assessor": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "relationship": {
+          "enum": [
+            "internal",
+            "independent"
+          ]
+        },
+        "clause_results": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assessor",
+        "relationship",
+        "clause_results"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kit",
+    "text_id",
+    "public_terms",
+    "declaration_id",
+    "status",
+    "undertaking",
+    "conformance",
+    "issuer",
+    "scope",
+    "issued_at",
+    "review_by",
+    "review_triggers",
+    "remedy",
+    "evidence",
+    "assessment"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "undertaking": {
+            "const": "challenge_ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "conformance": {
+            "const": "no_full_claim"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "undertaking": {
+            "const": "full_adoption"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "assessment": {
+            "properties": {
+              "clause_results": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

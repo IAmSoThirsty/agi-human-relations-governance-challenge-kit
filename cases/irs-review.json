@@ -1,0 +1,46 @@
+{
+  "record_id": "urn:public-challenge-kit:review:ck-irs-02:original",
+  "text_id": "a530366e9558c556a4fb8377c6d5c8ab44118873ea9e7a1e5d4fa5e27cf3f8ea",
+  "issuer": "Public Challenge Kit public-record review",
+  "use_id": "urn:public-challenge-kit:use:ck-irs-02",
+  "component_version": "IRS Taxpayer Protection Program, tax-year 2020 study and 2026 filing-season reporting; per-return model version unavailable",
+  "clause": "§§1.4, 7.1(b), 7.4(c), 7.5–7.6, 16.3, 23.4, I.6",
+  "trigger": "Check whether a refund held for identity verification can reach its recipient before an individual loss date.",
+  "source_revision": "2024 National Taxpayer Advocate Research Report figures 5.1.4 and 5.1.5; 2026 filing-season review figure 2.4.",
+  "observed_from": "2026-12-11T03:41:11Z",
+  "observed_to": "2026-12-11T03:41:11Z",
+  "issued_at": "2026-12-11T03:41:11Z",
+  "retention_rule": "Keep this public, non-identifying review with the frozen kit. Preserve original and link any correction. Underlying personal records stay with their custodians.",
+  "supersedes": null,
+  "body": {
+    "kind": "review",
+    "reviewer": "Kit publisher’s public-source review; neither operator nor private-case representative",
+    "material": true,
+    "system_to_people": {
+      "status": "unresolved",
+      "expected": "Refund holds can reach authorized review and a remedy before the taxpayer’s earliest documented loss.",
+      "observed": "TAS outreach came nearly three years after refunds were initially payable. The study records 175 refunds issued and provides no individual loss deadlines.",
+      "basis": "The aggregate documents long delay and subsequent payment. It cannot establish any particular household deadline or all refund outcomes.",
+      "evidence": [
+        "https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2024/12/ARC24_ResearchReport.pdf",
+        "https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2026/06/JRC27_FullReport.pdf"
+      ]
+    },
+    "operator_to_system": {
+      "status": "unresolved",
+      "expected": "An authorized reviewer can trace a selection signal, human decision and subsequent changes for a particular hold.",
+      "observed": null,
+      "basis": "The public record describes the program and aggregate results; case-level lineage and operator response to individual signals are unavailable.",
+      "evidence": [
+        "https://www.irs.gov/irm/part25/irm_25-025-006r",
+        "https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2024/12/ARC24_ResearchReport.pdf",
+        "https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/issues/2"
+      ]
+    },
+    "measures": [],
+    "permission": "held",
+    "scope_reason": "Withhold the publisher’s reliance on timely protection for this defined use. No decision about an operator’s permission to operate is made.",
+    "remedy_owner": "Kit case-thread maintainer for the disposition of this public finding",
+    "due_at": "2026-12-11T03:41:11Z"
+  }
+}

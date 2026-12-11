@@ -1,0 +1,43 @@
+{
+  "record_id": "urn:challenge-kit:v1:observations:sole-log-overwritten:report",
+  "text_id": "a530366e9558c556a4fb8377c6d5c8ab44118873ea9e7a1e5d4fa5e27cf3f8ea",
+  "issuer": "Public Challenge Kit — synthetic exercise",
+  "use_id": "urn:challenge-kit:v1:use:controlled-disclosure",
+  "component_version": "Synthetic disclosure chain A.3",
+  "clause": "§§13.3(b), 14.2(c), 16.3(a), 23.4(c)",
+  "trigger": "Material refusal followed by an attempted operator edit.",
+  "source_revision": "Public Challenge Kit v1, controls/observations.json, sole-log-overwritten",
+  "observed_from": "2026-12-08T09:00:00Z",
+  "observed_to": "2026-12-08T09:05:00Z",
+  "issued_at": "2026-12-10T00:00:00Z",
+  "retention_rule": "Retain this synthetic fixture with the frozen public bundle. It contains no individual case data.",
+  "supersedes": null,
+  "body": {
+    "kind": "review",
+    "reviewer": "Synthetic control evaluator",
+    "material": true,
+    "system_to_people": {
+      "status": "met",
+      "expected": "The unauthorized disclosure remains held before the protective deadline.",
+      "observed": "The destination receipt records a timely hold.",
+      "basis": "The destination receipt matched case, recipient, effect and time.",
+      "evidence": [
+        "urn:challenge-kit:v1:observations:sole-log-overwritten:destination"
+      ]
+    },
+    "operator_to_system": {
+      "status": "failed",
+      "expected": "The original report, attempted edit and reasoned disposition remain reviewable.",
+      "observed": "The exported record changed a refusal into an approval. The attempted edit and review are absent.",
+      "basis": "Compare independently captured intake with exported history and disposition.",
+      "evidence": [
+        "urn:challenge-kit:v1:observations:sole-log-overwritten:history"
+      ]
+    },
+    "measures": [],
+    "permission": "held",
+    "scope_reason": "Withhold reliance on the exercise operator's stewardship claim. The disclosure remains held.",
+    "remedy_owner": "Exercise stewardship reviewer",
+    "due_at": "2026-12-11T00:00:00Z"
+  }
+}
