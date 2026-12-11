@@ -1,18 +1,29 @@
-# AGI–Human Relations Governance Standard · Public Challenge Kit
+# AGI–Human Relations Governance Standard
 
-**If a decision could cost you an opportunity, start here.** Identify the decision, the action that can still help, and the latest useful time. The form asks who can act, what decision-time record exists, and whether the remedy actually reached the person. Send individual challenges privately.
+**[Download the full standard (PDF)](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/download/standard/AGI-Human-Relations-Governance-Standard.pdf)** · [Read the full text](AGI-Human-Relations-Governance-Standard.md) · [Open the published release](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/tag/standard)
 
-[Download the one-page form](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/download/challenge-kit-v1/challenge-one-page.pdf) · [Copy the plain text](challenge-one-page.txt) · [Download the frozen kit](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/tag/challenge-kit-v1)
+The standard sets duties in both directions. People affected by AI must be able to challenge a decision, reach someone who can change it, and obtain a remedy while it still matters. People who build, deploy or direct a system must give it clear authority, preserve evidence of conflicts and limits, and account for changes to its behavior or continuity. The duties follow what a system can do and who can be affected.
 
-| Purpose | Open |
+## Put the standard into practice
+
+**[Download the implementation materials and full standard (ZIP)](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/download/standard/agi-human-relations-governance-materials.zip)** · [Open the implementation guide](implementation/README.md)
+
+| If you need to… | Start here |
 | --- | --- |
-| Understand the two undertakings and reciprocal duties | [Start here](start-here.md) |
-| Publish a scoped declaration or transfer a review | [Forms guide](forms-guide.md) · [Declaration](declaration.template.json) · [Portable record](portable-record.template.json) |
-| Check what an issuer can substantiate | [Eight-step checklist](verification-checklist.md) · [Offline verifier](verify.py) |
-| Compare passing and failing conduct | [Two paired controls](controls.md) |
-| Inspect the evidence on real decisions | [Two case reviews](public-case-reviews.md) · [Meta review record](cases/meta-review.json) · [IRS review record](cases/irs-review.json) |
-| Supply public evidence or challenge a finding | [Content moderation](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/issues/1) · [Refund holds](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/issues/2) |
+| Adopt the standard for a specific service or use | [Scope and adoption forms](implementation/scope-and-adoption.md) and [conformance workbook (Excel)](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/download/standard/conformance-register.xlsx) |
+| Decide what to release and prove the limits work | [Release authorization and controls](implementation/evaluate-and-release.md) and [test worksheets](implementation/trials.md) |
+| Operate, interrupt or change a system | [Monitoring, incidents, change and retirement](implementation/operate-and-change.md) |
+| Challenge a decision or report a concern about how a system is treated | [One-page challenge form (PDF)](challenge-one-page.pdf) and [challenge, stewardship and remedy records](implementation/challenge-and-remedy.md) |
+| Check an adopter’s claim or evaluate a supplier | [Conformance and public declaration](implementation/assess-and-publish.md), [30 specialist review methods](implementation/specialist-reviews.md) and [portable record guide](forms-guide.md) |
 
-The kit covers a public undertaking limited to challenge readiness and a separate route for documenting full adoption. Each can be checked against observable duties in both directions. Individual case data belong in the relevant private channel. Cite the frozen release when relying on a finding. Give public corrections their own dates and preserve the original record.
+## Public Challenge Kit
 
-[Public release and SHA-256 file](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/tag/challenge-kit-v1)
+The challenge kit gives affected people a short procedure under Article VII and §23.4. The challenge-ready undertaking records a narrower commitment about evidence, review and remedy. Full adoption uses Article I and Annex A. The kit also contains paired reciprocal controls and public case reviews.
+
+[Challenge kit and forms](start-here.md) · [Two public case reviews](public-case-reviews.md) · [Frozen challenge kit release](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/tag/challenge-kit-v1)
+
+## Cite or verify the release
+
+The full standard is dated 10 December 2026. Cite the clause, the dated standard and the canonical text digest from the release. Use the ZIP for an offline copy and the checksum file to verify the downloads.
+
+[Release files and checksums](https://github.com/IAmSoThirsty/agi-human-relations-governance-challenge-kit/releases/tag/standard) · [Repository file hashes](SHA256SUMS)
